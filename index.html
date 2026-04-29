@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algoritmia — Automatización e Inteligencia Artificial para Negocios</title>
+  <meta name="description" content="Ayudamos a pequeñas y medianas empresas a crecer mediante automatización, inteligencia artificial y sistemas comerciales que generan más ventas y menos trabajo manual." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:     #080c10;
+      --dark:      #0d1117;
+      --dark2:     #111820;
+      --dark3:     #161f2b;
+      --gray:      #6b7a8d;
+      --gray-lt:   #8a96a8;
+      --white:     #f4f7fa;
+      --white-dim: #c8d3e0;
+      --cyan:      #00c8ff;
+      --cyan2:     #0098e0;
+      --blue:      #0057b8;
+      --gold:      #c9a84c;
+      --gold-lt:   #e8c96d;
+      --green:     #1db97a;
+
+      --grad-cyan: linear-gradient(135deg, #00c8ff 0%, #0098e0 60%, #0057b8 100%);
+      --grad-gold: linear-gradient(135deg, #e8c96d 0%, #c9a84c 100%);
+      --grad-dark: linear-gradient(180deg, #0d1117 0%, #080c10 100%);
+
+      --radius-sm: 8px;
+      --radius:    16px;
+      --radius-lg: 24px;
+      --shadow:    0 8px 40px rgba(0,0,0,.55);
+      --shadow-glow: 0 0 40px rgba(0,200,255,.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1,h2,h3,h4 { font-family: 'Space Grotesk', sans-serif; line-height: 1.15; }
+
+    a { text-decoration: none; color: inherit; }
+
+    img { max-width: 100%; display: block; }
+
+    /* ─── UTILITIES ────────────────────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+
+    .section { padding: 100px 0; }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border: 1px solid rgba(0,200,255,.35);
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+
+    .section-title span { background: var(--grad-cyan); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    .section-sub {
+      font-size: 1.1rem;
+      color: var(--gray-lt);
+      max-width: 600px;
+      line-height: 1.75;
+    }
+
+    .divider {
+      width: 60px; height: 3px;
+      background: var(--grad-cyan);
+      border-radius: 99px;
+      margin: 24px 0;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+    @media(max-width:900px) { .grid-3 { grid-template-columns: 1fr 1fr; } .grid-4 { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:640px) { .grid-2,.grid-3,.grid-4 { grid-template-columns: 1fr; } }
+
+    /* ─── BUTTONS ──────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: .02em;
+      cursor: pointer;
+      transition: all .25s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--grad-cyan);
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(0,150,255,.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(0,150,255,.55); }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.2);
+      color: var(--white-dim);
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+    .btn-gold {
+      background: var(--grad-gold);
+      color: var(--black);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,.4); }
+
+    .btn-wa {
+      background: #1db97a;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(29,185,122,.35);
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(29,185,122,.5); }
+
+    /* ─── NAVBAR ───────────────────────────────────────────────────── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 999;
+      padding: 0 28px;
+      transition: background .3s, box-shadow .3s;
+    }
+    #navbar.scrolled {
+      background: rgba(8,12,16,.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 2px 30px rgba(0,0,0,.6);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-logo img {
+      height: 44px;
+      width: auto;
+    }
+    .nav-logo-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      background: var(--grad-cyan);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--white-dim);
+      letter-spacing: .03em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--white-dim);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+
+    @media(max-width:860px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ─── HERO ─────────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 28px 80px;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 70% at 60% 40%, rgba(0,100,200,.18) 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 50% at 20% 80%, rgba(0,200,255,.07) 0%, transparent 60%),
+                  var(--grad-dark);
+    }
+
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,200,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,255,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-left {}
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      background: rgba(0,200,255,.08);
+      border: 1px solid rgba(0,200,255,.25);
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:.4; transform:scale(1.4); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 24px;
+      letter-spacing: -.02em;
+    }
+    .hero-title .grad {
+      background: var(--grad-cyan);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--gray-lt);
+      line-height: 1.8;
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      flex-wrap: wrap;
+    }
+    .hero-stat {}
+    .hero-stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      background: var(--grad-cyan);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-stat-label {
+      font-size: .82rem;
+      color: var(--gray);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-card-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(0,200,255,.15);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow), var(--shadow-glow);
+    }
+
+    .hero-card-title {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 20px;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .metric-row:last-child { border-bottom: none; }
+    .metric-label { font-size: .88rem; color: var(--gray-lt); }
+    .metric-val {
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .metric-up { color: var(--green); font-size: .78rem; }
+    .metric-bar {
+      height: 4px; border-radius: 2px;
+      background: rgba(255,255,255,.08);
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .metric-bar-fill {
+      height: 100%; border-radius: 2px;
+      background: var(--grad-cyan);
+      animation: fill 2s ease forwards;
+    }
+    @keyframes fill { from { width:0; } }
+
+    .float-badge {
+      position: absolute;
+      background: rgba(8,12,16,.9);
+      border: 1px solid rgba(0,200,255,.25);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: .82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .float-badge-1 { top: -24px; right: -20px; }
+    .float-badge-2 { bottom: -20px; left: -20px; }
+    .float-icon { font-size: 1.1rem; }
+
+    @media(max-width:860px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+    }
+
+    /* ─── LOGOS/PARTNERS BAR ───────────────────────────────────────── */
+    #trust {
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      background: rgba(255,255,255,.015);
+    }
+    .trust-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .trust-label {
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      white-space: nowrap;
+    }
+    .trust-tools {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .trust-tool {
+      font-size: .88rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.25);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      transition: color .3s;
+    }
+    .trust-tool:hover { color: var(--cyan); }
+
+    /* ─── PROBLEMS ─────────────────────────────────────────────────── */
+    #problems { background: var(--dark); }
+
+    .problems-header { text-align: center; margin-bottom: 60px; }
+    .problems-header .section-sub { margin: 0 auto; }
+
+    .problem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    @media(max-width:900px) { .problem-grid { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:520px) { .problem-grid { grid-template-columns: 1fr; } }
+
+    .problem-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: border-color .3s, transform .3s;
+    }
+    .problem-card:hover {
+      border-color: rgba(220,50,50,.35);
+      transform: translateY(-4px);
+    }
+    .problem-icon {
+      font-size: 1.7rem;
+      margin-bottom: 14px;
+    }
+    .problem-text {
+      font-size: .92rem;
+      color: var(--white-dim);
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    .problems-bottom {
+      text-align: center;
+      margin-top: 52px;
+      padding: 36px;
+      background: rgba(220,50,50,.06);
+      border: 1px solid rgba(220,50,50,.15);
+      border-radius: var(--radius);
+    }
+    .problems-bottom p {
+      font-size: 1.15rem;
+      color: var(--white-dim);
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    /* ─── SOLUTION ─────────────────────────────────────────────────── */
+    #solution {
+      position: relative;
+      overflow: hidden;
+    }
+    .solution-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(0,100,200,.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .solution-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    @media(max-width:800px) { .solution-wrap { grid-template-columns: 1fr; } }
+
+    .solution-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .solution-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 20px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius-sm);
+      transition: border-color .3s;
+    }
+    .solution-item:hover { border-color: rgba(0,200,255,.3); }
+    .solution-check {
+      width: 22px; height: 22px; flex-shrink: 0;
+      background: var(--grad-cyan);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem;
+      margin-top: 1px;
+    }
+    .solution-item-text { font-size: .92rem; color: var(--white-dim); }
+    .solution-item-text strong { color: var(--white); font-weight: 600; }
+
+    .solution-visual {
+      position: relative;
+    }
+    .solution-card-main {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(0,200,255,.15);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow), var(--shadow-glow);
+    }
+    .sol-title { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); margin-bottom: 20px; font-weight: 600; }
+    .sol-flow { display: flex; flex-direction: column; gap: 14px; }
+    .sol-step {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .sol-num {
+      width: 28px; height: 28px; flex-shrink: 0;
+      background: var(--grad-cyan);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .sol-step-text { font-size: .88rem; color: var(--white-dim); }
+    .sol-step-text strong { color: var(--white); }
+    .sol-arrow {
+      text-align: center;
+      color: var(--cyan);
+      font-size: 1.1rem;
+      opacity: .5;
+    }
+
+    /* ─── SERVICES ─────────────────────────────────────────────────── */
+    #services { background: var(--dark); }
+
+    .services-header { text-align: center; margin-bottom: 60px; }
+
+    .service-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      position: relative;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,200,255,.3);
+      box-shadow: var(--shadow), var(--shadow-glow);
+    }
+    .service-card.featured {
+      border-color: rgba(0,200,255,.4);
+      background: rgba(0,80,160,.08);
+      box-shadow: var(--shadow-glow);
+    }
+    .service-card.featured::before {
+      content: 'MÁS POPULAR';
+      position: absolute;
+      top: -1px; left: 50%; transform: translateX(-50%);
+      background: var(--grad-cyan);
+      color: #fff;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      padding: 5px 16px;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: var(--radius-sm);
+      background: rgba(0,200,255,.1);
+      border: 1px solid rgba(0,200,255,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+    }
+
+    .service-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: .88rem;
+      color: var(--gray-lt);
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .service-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 36px;
+      flex: 1;
+    }
+    .service-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .85rem;
+      color: var(--white-dim);
+    }
+    .service-features li::before {
+      content: '→';
+      color: var(--cyan);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .service-cta { margin-top: auto; }
+
+    /* ─── HOW WE WORK ──────────────────────────────────────────────── */
+    #process {}
+
+    .process-header { text-align: center; margin-bottom: 70px; }
+
+    .steps-wrap {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 0;
+      position: relative;
+    }
+    @media(max-width:800px) { .steps-wrap { grid-template-columns: 1fr 1fr; gap: 32px; } }
+    @media(max-width:480px) { .steps-wrap { grid-template-columns: 1fr; } }
+
+    .steps-line {
+      position: absolute;
+      top: 44px; left: calc(12.5% + 22px); right: calc(12.5% + 22px);
+      height: 1px;
+      background: linear-gradient(90deg, rgba(0,200,255,.5) 0%, rgba(0,200,255,.1) 100%);
+    }
+    @media(max-width:800px) { .steps-line { display: none; } }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 16px;
+      position: relative;
+    }
+
+    .step-num {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: var(--dark3);
+      border: 2px solid rgba(0,200,255,.25);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      background-clip: text;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .step-num span {
+      background: var(--grad-cyan);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .step-item:hover .step-num {
+      border-color: var(--cyan);
+      box-shadow: 0 0 30px rgba(0,200,255,.2);
+    }
+
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .step-desc { font-size: .85rem; color: var(--gray-lt); line-height: 1.65; }
+
+    /* ─── RESULTS ──────────────────────────────────────────────────── */
+    #results { background: var(--dark); }
+
+    .results-header { text-align: center; margin-bottom: 60px; }
+
+    .result-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      text-align: center;
+      transition: all .3s;
+    }
+    .result-card:hover {
+      border-color: rgba(0,200,255,.3);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .result-icon {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+    }
+
+    .result-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: var(--grad-cyan);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .result-label {
+      font-size: .88rem;
+      color: var(--gray-lt);
+      font-weight: 500;
+    }
+
+    /* ─── ABOUT ────────────────────────────────────────────────────── */
+    #about {
+      position: relative;
+      overflow: hidden;
+    }
+    .about-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(0,100,200,.08) 0%, transparent 70%);
+    }
+
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    @media(max-width:800px) { .about-wrap { grid-template-columns: 1fr; gap: 40px; } }
+
+    .about-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .about-logo-card {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(0,200,255,.15);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow), var(--shadow-glow);
+    }
+    .about-logo-card img { width: 65%; }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      max-width: 340px;
+    }
+    .about-val {
+      padding: 12px 16px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius-sm);
+      font-size: .82rem;
+      color: var(--white-dim);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .about-text .section-title { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+
+    .about-statement {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      padding: 24px;
+      background: rgba(0,200,255,.05);
+      border-left: 3px solid var(--cyan);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .about-body {
+      font-size: .95rem;
+      color: var(--gray-lt);
+      line-height: 1.85;
+    }
+    .about-body p { margin-bottom: 16px; }
+    .about-body strong { color: var(--white); }
+
+    /* ─── CONTACT ──────────────────────────────────────────────────── */
+    #contact { background: var(--dark); }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    @media(max-width:800px) { .contact-wrap { grid-template-columns: 1fr; gap: 48px; } }
+
+    .contact-info {}
+
+    .contact-tagline {
+      font-size: 1.05rem;
+      color: var(--gray-lt);
+      margin-bottom: 36px;
+      line-height: 1.75;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius-sm);
+      font-size: .9rem;
+      color: var(--white-dim);
+      transition: border-color .3s;
+    }
+    .contact-item:hover { border-color: rgba(0,200,255,.3); }
+    .contact-item-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: rgba(0,200,255,.1);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    .contact-social { display: flex; gap: 12px; margin-top: 8px; }
+    .social-link {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+      color: var(--gray-lt);
+      transition: all .3s;
+    }
+    .social-link:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+    .contact-form {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+    }
+
+    .form-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+
+    .form-row { margin-bottom: 20px; }
+    .form-row label {
+      display: block;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--gray-lt);
+      margin-bottom: 8px;
+    }
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius-sm);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: .92rem;
+      outline: none;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .form-row input::placeholder,
+    .form-row textarea::placeholder { color: var(--gray); }
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0,200,255,.1);
+    }
+    .form-row select option { background: var(--dark2); }
+    .form-row textarea { resize: vertical; min-height: 110px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media(max-width:480px) { .form-grid { grid-template-columns: 1fr; } }
+
+    /* ─── CTA BANNER ───────────────────────────────────────────────── */
+    #cta-banner {
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .cta-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(0,100,220,.18) 0%, transparent 70%),
+                  var(--grad-dark);
+    }
+    .cta-content { position: relative; max-width: 700px; margin: 0 auto; padding: 0 28px; }
+    .cta-title {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 16px;
+      letter-spacing: -.02em;
+    }
+    .cta-title span { background: var(--grad-cyan); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .cta-sub {
+      font-size: 1.1rem;
+      color: var(--gray-lt);
+      margin-bottom: 40px;
+      line-height: 1.75;
+    }
+    .cta-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    /* ─── FOOTER ───────────────────────────────────────────────────── */
+    #footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 80px 0 0;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    @media(max-width:900px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:500px) { .footer-top { grid-template-columns: 1fr; } }
+
+    .footer-brand {}
+    .footer-logo {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+    }
+    .footer-logo img { height: 38px; }
+    .footer-logo-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      background: var(--grad-cyan);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-desc {
+      font-size: .85rem;
+      color: var(--gray);
+      line-height: 1.75;
+      max-width: 260px;
+      margin-bottom: 24px;
+    }
+    .footer-soc { display: flex; gap: 10px; }
+
+    .footer-col {}
+    .footer-col-title {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gray-lt);
+      margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a {
+      font-size: .88rem;
+      color: var(--gray);
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-bottom {
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-copy { font-size: .82rem; color: var(--gray); }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: .82rem; color: var(--gray); transition: color .2s; }
+    .footer-legal a:hover { color: var(--white); }
+
+    /* ─── SCROLL ANIMATIONS ────────────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── STICKY WA ────────────────────────────────────────────────── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 990;
+      width: 56px; height: 56px;
+      background: #1db97a;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 24px rgba(29,185,122,.5);
+      cursor: pointer;
+      transition: transform .3s, box-shadow .3s;
+      text-decoration: none;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(29,185,122,.65); }
+    .wa-float svg { width: 28px; height: 28px; fill: #fff; }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ────────────────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <img src="logo.png" alt="Algoritmia Logo" />
+      <span class="nav-logo-text">Algoritmia</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#problems">Problemas</a></li>
+      <li><a href="#services">Servicios</a></li>
+      <li><a href="#process">Proceso</a></li>
+      <li><a href="#results">Resultados</a></li>
+      <li><a href="#about">Nosotros</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary" style="padding:10px 22px;font-size:.85rem;">
+        Agenda Auditoría
+      </a>
+    </div>
+
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-left fade-up">
+      <div class="hero-eyebrow">Consultoría de IA &amp; Automatización</div>
+
+      <h1 class="hero-title">
+        Automatizamos negocios.<br/>
+        <span class="grad">Multiplicamos resultados.</span>
+      </h1>
+
+      <p class="hero-sub">
+        Ayudamos a pequeñas y medianas empresas a crecer mediante automatización, inteligencia artificial, páginas web inteligentes y sistemas comerciales que generan más ventas y menos trabajo manual.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          Agenda una Auditoría Gratuita
+        </a>
+        <a href="https://wa.me/524792237945?text=Hola%20quisiera%20agendar%20una%20auditoria%20gratis" target="_blank" class="btn btn-wa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.122 1.523 5.854L.057 23.428a.5.5 0 0 0 .614.615l5.637-1.474A11.934 11.934 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.937 9.937 0 0 1-5.12-1.407l-.366-.217-3.793.991.999-3.7-.24-.38A9.936 9.936 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Hablar por WhatsApp
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">3x</div>
+          <div class="hero-stat-label">Más conversiones</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">-70%</div>
+          <div class="hero-stat-label">Trabajo manual</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">24/7</div>
+          <div class="hero-stat-label">Sistemas activos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right fade-up">
+      <div class="hero-card-wrap">
+        <div class="hero-card">
+          <div class="hero-card-title">Panel de Rendimiento Comercial</div>
+          <div class="metric-row">
+            <span class="metric-label">Leads atendidos hoy</span>
+            <span class="metric-val">47 <span class="metric-up">↑ 38%</span></span>
+          </div>
+          <div class="metric-bar"><div class="metric-bar-fill" style="width:78%;animation-delay:.2s"></div></div>
+          <div class="metric-row">
+            <span class="metric-label">Tasa de conversión</span>
+            <span class="metric-val">31% <span class="metric-up">↑ 12%</span></span>
+          </div>
+          <div class="metric-bar"><div class="metric-bar-fill" style="width:62%;animation-delay:.4s"></div></div>
+          <div class="metric-row">
+            <span class="metric-label">Seguimientos automáticos</span>
+            <span class="metric-val">124 <span class="metric-up">↑ 95%</span></span>
+          </div>
+          <div class="metric-bar"><div class="metric-bar-fill" style="width:91%;animation-delay:.6s"></div></div>
+          <div class="metric-row">
+            <span class="metric-label">Tiempo de respuesta</span>
+            <span class="metric-val">&lt;2 min <span class="metric-up">↓ 85%</span></span>
+          </div>
+          <div class="metric-bar"><div class="metric-bar-fill" style="width:88%;animation-delay:.8s"></div></div>
+        </div>
+        <div class="float-badge float-badge-2">
+          <span class="float-icon">⚡</span>
+          <span>Automatización activa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TRUST BAR ──────────────────────────────────────────────────── -->
+<div id="trust">
+  <div class="trust-inner">
+    <span class="trust-label">Tecnologías que implementamos</span>
+    <div class="trust-tools">
+      <span class="trust-tool">n8n</span>
+      <span class="trust-tool">OpenAI</span>
+      <span class="trust-tool">WhatsApp API</span>
+      <span class="trust-tool">Make</span>
+      <span class="trust-tool">CRM Custom</span>
+      <span class="trust-tool">Telegram</span>
+      <span class="trust-tool">Webhooks</span>
+      <span class="trust-tool">IA Avanzada</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PROBLEMS ──────────────────────────────────────────────────── -->
+<section id="problems" class="section">
+  <div class="container">
+    <div class="problems-header fade-up">
+      <div class="badge">¿Te identificas?</div>
+      <h2 class="section-title">¿Tu negocio pierde ventas <span>por esto?</span></h2>
+      <p class="section-sub">Estos son los problemas más comunes que enfrentan las PyMES en México y Latinoamérica — y que frenan su crecimiento sin que lo noten.</p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-card fade-up">
+        <div class="problem-icon">⏰</div>
+        <div class="problem-text"><strong>Respondes tarde</strong> a clientes y prospectos pierden interés antes de hablar contigo</div>
+      </div>
+      <div class="problem-card fade-up">
+        <div class="problem-icon">📉</div>
+        <div class="problem-text"><strong>Pierdes prospectos</strong> porque no hay seguimiento estructurado ni automatizado</div>
+      </div>
+      <div class="problem-card fade-up">
+        <div class="problem-icon">📱</div>
+        <div class="problem-text"><strong>Dependes solo de WhatsApp</strong> sin sistema que organice ni registre la información</div>
+      </div>
+      <div class="problem-card fade-up">
+        <div class="problem-icon">🔄</div>
+        <div class="problem-text"><strong>Procesos manuales</strong> que consumen horas de tu equipo en tareas repetitivas</div>
+      </div>
+      <div class="problem-card fade-up">
+        <div class="problem-icon">🚫</div>
+        <div class="problem-text"><strong>Sin seguimiento comercial</strong> — cada venta depende de la memoria de alguien</div>
+      </div>
+      <div class="problem-card fade-up">
+        <div class="problem-icon">🌐</div>
+        <div class="problem-text"><strong>Página web que no convierte</strong> — tiene visitas pero no genera clientes</div>
+      </div>
+      <div class="problem-card fade-up">
+        <div class="problem-icon">🤷</div>
+        <div class="problem-text"><strong>Sin automatización</strong> — todo lo hace una persona, lo que frena el escalamiento</div>
+      </div>
+      <div class="problem-card fade-up">
+        <div class="problem-icon">📊</div>
+        <div class="problem-text"><strong>Poca visibilidad</strong> de resultados — no sabes qué funciona y qué no en tu negocio</div>
+      </div>
+    </div>
+
+    <div class="problems-bottom fade-up">
+      <p>Si reconociste 3 o más de estos problemas, tu negocio está dejando dinero sobre la mesa. <strong>Podemos resolverlos.</strong></p>
+      <a href="#contact" class="btn btn-primary">Quiero una Auditoría Gratuita</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SOLUTION ──────────────────────────────────────────────────── -->
+<section id="solution" class="section" style="background: var(--dark2);">
+  <div class="solution-bg"></div>
+  <div class="container">
+    <div class="solution-wrap">
+      <div class="fade-up">
+        <div class="badge">La solución</div>
+        <h2 class="section-title">No necesitas más trabajo.<br/><span>Necesitas sistemas.</span></h2>
+        <div class="divider"></div>
+        <p class="section-sub">En Algoritmia creamos la infraestructura digital que trabaja por ti, 24/7, sin errores humanos y con resultados medibles desde el primer mes.</p>
+
+        <ul class="solution-list">
+          <li class="solution-item">
+            <div class="solution-check">✓</div>
+            <div class="solution-item-text"><strong>Automatización de ventas</strong> — captura, clasifica y da seguimiento a cada prospecto de forma automática</div>
+          </li>
+          <li class="solution-item">
+            <div class="solution-check">✓</div>
+            <div class="solution-item-text"><strong>CRM inteligente</strong> — visualiza todo tu pipeline comercial y nunca pierdas una oportunidad</div>
+          </li>
+          <li class="solution-item">
+            <div class="solution-check">✓</div>
+            <div class="solution-item-text"><strong>Bots automáticos</strong> — responde clientes al instante en WhatsApp, web e Instagram</div>
+          </li>
+          <li class="solution-item">
+            <div class="solution-check">✓</div>
+            <div class="solution-item-text"><strong>Dashboards &amp; reportes</strong> — toma decisiones basadas en datos reales, no intuición</div>
+          </li>
+          <li class="solution-item">
+            <div class="solution-check">✓</div>
+            <div class="solution-item-text"><strong>Páginas web que convierten</strong> — diseñadas para generar ventas, no solo presencia</div>
+          </li>
+          <li class="solution-item">
+            <div class="solution-check">✓</div>
+            <div class="solution-item-text"><strong>Embudos comerciales con IA</strong> — que califican, nutren y convierten prospectos automáticamente</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="solution-visual fade-up">
+        <div class="solution-card-main">
+          <div class="sol-title">Flujo Automatizado Algoritmia</div>
+          <div class="sol-flow">
+            <div class="sol-step">
+              <div class="sol-num">1</div>
+              <div class="sol-step-text"><strong>Cliente llega</strong> por web, WhatsApp o redes sociales</div>
+            </div>
+            <div class="sol-arrow">↓</div>
+            <div class="sol-step">
+              <div class="sol-num">2</div>
+              <div class="sol-step-text"><strong>Bot inteligente</strong> responde en segundos y califica el lead</div>
+            </div>
+            <div class="sol-arrow">↓</div>
+            <div class="sol-step">
+              <div class="sol-num">3</div>
+              <div class="sol-step-text"><strong>CRM registra</strong> automáticamente toda la información</div>
+            </div>
+            <div class="sol-arrow">↓</div>
+            <div class="sol-step">
+              <div class="sol-num">4</div>
+              <div class="sol-step-text"><strong>Seguimiento automático</strong> vía email, WhatsApp o Telegram</div>
+            </div>
+            <div class="sol-arrow">↓</div>
+            <div class="sol-step">
+              <div class="sol-num">5</div>
+              <div class="sol-step-text"><strong>Reportes automáticos</strong> llegan a ti cada semana</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ──────────────────────────────────────────────────── -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="services-header fade-up">
+      <div class="badge">Nuestros Paquetes</div>
+      <h2 class="section-title">Soluciones <span>premium</span> para cada etapa</h2>
+      <p class="section-sub" style="margin:0 auto;">Elige el paquete que mejor se adapta a tus objetivos. Todos incluyen implementación personalizada y soporte continuo.</p>
+    </div>
+
+    <div class="grid-3">
+      <!-- Presencia Digital -->
+      <div class="service-card fade-up">
+        <div class="service-icon">🌐</div>
+        <div class="service-name">Presencia Digital Inteligente</div>
+        <div class="service-desc">Tu negocio en línea, optimizado para captar clientes desde el primer día.</div>
+        <ul class="service-features">
+          <li>Landing page profesional de alta conversión</li>
+          <li>Sitio web completo y optimizado</li>
+          <li>Captación de leads automatizada</li>
+          <li>Integración directa con WhatsApp</li>
+          <li>SEO básico y configuración técnica</li>
+          <li>Formularios inteligentes de contacto</li>
+          <li>Analítica y seguimiento de visitas</li>
+        </ul>
+        <div class="service-cta">
+          <a href="#contact" class="btn btn-ghost" style="width:100%;justify-content:center;">
+            Solicitar Información
+          </a>
+        </div>
+      </div>
+
+      <!-- Automatización Comercial -->
+      <div class="service-card featured fade-up">
+        <div class="service-icon">⚡</div>
+        <div class="service-name">Automatización Comercial</div>
+        <div class="service-desc">Tu proceso de ventas en piloto automático. Más clientes, menos esfuerzo.</div>
+        <ul class="service-features">
+          <li>Automatización con n8n a medida</li>
+          <li>CRM personalizado para tu equipo</li>
+          <li>Pipeline comercial visual</li>
+          <li>Seguimiento automático de prospectos</li>
+          <li>Bot de respuestas inteligentes</li>
+          <li>Notificaciones internas por Telegram</li>
+          <li>Reportes automáticos semanales</li>
+          <li>Integración con tus herramientas actuales</li>
+        </ul>
+        <div class="service-cta">
+          <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center;">
+            Quiero Este Paquete
+          </a>
+        </div>
+      </div>
+
+      <!-- Sistema IA Premium -->
+      <div class="service-card fade-up">
+        <div class="service-icon">🤖</div>
+        <div class="service-name">Sistema IA Premium</div>
+        <div class="service-desc">La solución completa. Tu empresa operando con inteligencia artificial real.</div>
+        <ul class="service-features">
+          <li>Bots con IA (GPT-4) personalizados</li>
+          <li>Automatización avanzada multi-canal</li>
+          <li>Dashboards ejecutivos en tiempo real</li>
+          <li>Seguimiento postventa automatizado</li>
+          <li>Embudos de conversión con IA</li>
+          <li>Reportes inteligentes y predicciones</li>
+          <li>Integración total de procesos</li>
+          <li>Optimización continua incluida</li>
+        </ul>
+        <div class="service-cta">
+          <a href="#contact" class="btn btn-gold" style="width:100%;justify-content:center;">
+            Escalar Mi Negocio
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROCESS ────────────────────────────────────────────────────── -->
+<section id="process" class="section" style="background:var(--dark2);">
+  <div class="container">
+    <div class="process-header fade-up">
+      <div class="badge">Metodología</div>
+      <h2 class="section-title">Cómo <span>trabajamos</span> contigo</h2>
+      <p class="section-sub" style="margin:0 auto;">Un proceso claro, enfocado en resultados reales desde la primera semana.</p>
+    </div>
+
+    <div class="steps-wrap">
+      <div class="steps-line"></div>
+
+      <div class="step-item fade-up">
+        <div class="step-num"><span>01</span></div>
+        <div class="step-title">Auditoría Gratuita</div>
+        <div class="step-desc">Analizamos tu negocio, procesos actuales y oportunidades de mejora sin costo ni compromiso.</div>
+      </div>
+
+      <div class="step-item fade-up">
+        <div class="step-num"><span>02</span></div>
+        <div class="step-title">Diagnóstico Estratégico</div>
+        <div class="step-desc">Identificamos exactamente qué automatizar primero para maximizar el impacto en ventas y eficiencia.</div>
+      </div>
+
+      <div class="step-item fade-up">
+        <div class="step-num"><span>03</span></div>
+        <div class="step-title">Implementación a Medida</div>
+        <div class="step-desc">Construimos e integramos todos los sistemas personalizados para tu operación, sin interrumpir tu negocio.</div>
+      </div>
+
+      <div class="step-item fade-up">
+        <div class="step-num"><span>04</span></div>
+        <div class="step-title">Optimización Continua</div>
+        <div class="step-desc">Monitoreamos, ajustamos y mejoramos los sistemas para que siempre estén generando el mejor resultado.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RESULTS ────────────────────────────────────────────────────── -->
+<section id="results" class="section">
+  <div class="container">
+    <div class="results-header fade-up">
+      <div class="badge">Impacto real</div>
+      <h2 class="section-title">Resultados que tu negocio <span>puede alcanzar</span></h2>
+      <p class="section-sub" style="margin:0 auto;">Esto es lo que logran los negocios cuando implementan sistemas de automatización con inteligencia artificial.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="result-card fade-up">
+        <div class="result-icon">📈</div>
+        <div class="result-num">3×</div>
+        <div class="result-label">Más clientes atendidos sin aumentar personal</div>
+      </div>
+      <div class="result-card fade-up">
+        <div class="result-icon">⏱️</div>
+        <div class="result-num">-70%</div>
+        <div class="result-label">Reducción en tiempo dedicado a tareas manuales</div>
+      </div>
+      <div class="result-card fade-up">
+        <div class="result-icon">💰</div>
+        <div class="result-num">+45%</div>
+        <div class="result-label">Mejora en tasa de conversión de prospectos</div>
+      </div>
+      <div class="result-card fade-up">
+        <div class="result-icon">🔁</div>
+        <div class="result-num">100%</div>
+        <div class="result-label">Seguimiento automático sin perder un prospecto</div>
+      </div>
+      <div class="result-card fade-up">
+        <div class="result-icon">⚡</div>
+        <div class="result-num">&lt;2min</div>
+        <div class="result-label">Tiempo de respuesta a clientes, las 24 horas</div>
+      </div>
+      <div class="result-card fade-up">
+        <div class="result-icon">📊</div>
+        <div class="result-num">360°</div>
+        <div class="result-label">Visibilidad total del negocio en tiempo real</div>
+      </div>
+      <div class="result-card fade-up">
+        <div class="result-icon">🚀</div>
+        <div class="result-num">2×</div>
+        <div class="result-label">Mayor productividad del equipo comercial</div>
+      </div>
+      <div class="result-card fade-up">
+        <div class="result-icon">🏆</div>
+        <div class="result-num">∞</div>
+        <div class="result-label">Escalabilidad real sin límites operativos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ──────────────────────────────────────────────────────── -->
+<section id="about" class="section" style="background:var(--dark2);">
+  <div class="about-bg"></div>
+  <div class="container">
+    <div class="about-wrap">
+      <div class="about-logo-wrap fade-up">
+        <div class="about-logo-card">
+          <img src="logo.png" alt="Algoritmia" />
+        </div>
+        <div class="about-values">
+          <div class="about-val">Resultados reales</div>
+          <div class="about-val">Innovación aplicada</div>
+          <div class="about-val">Confianza total</div>
+          <div class="about-val">Escalabilidad</div>
+        </div>
+      </div>
+
+      <div class="about-text fade-up">
+        <div class="badge">Quiénes somos</div>
+        <h2 class="section-title" style="font-size:clamp(1.8rem,3.5vw,2.6rem);">Más que tecnología.<br/><span>Somos tu ventaja competitiva.</span></h2>
+        <div class="divider"></div>
+
+        <div class="about-statement">
+          "En Algoritmia creemos que la tecnología debe generar resultados reales, no complicaciones."
+        </div>
+
+        <div class="about-body">
+          <p>No vendemos software. <strong>Creamos sistemas que aumentan ventas, optimizan procesos y permiten escalar negocios.</strong></p>
+          <p>Trabajamos con empresarios y directivos que quieren crecer de forma inteligente — sin contratar más personas, sin procesos caóticos, sin perder tiempo en tareas que una máquina puede hacer mejor.</p>
+          <p>Cada solución que implementamos está diseñada específicamente para tu negocio, tu mercado y tus objetivos. Nada genérico, nada improvisado. <strong>Solo sistemas que funcionan.</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ────────────────────────────────────────────────────── -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="contact-info fade-up">
+        <div class="badge">Empieza hoy</div>
+        <h2 class="section-title">Hablemos de <span>tu negocio</span></h2>
+        <div class="divider"></div>
+        <p class="contact-tagline">
+          La auditoría es gratuita y sin compromiso. En 30 minutos identificamos exactamente qué sistemas pueden duplicar tus resultados.
+        </p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">💬</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);margin-bottom:2px;">WhatsApp directo</div>
+              <div style="font-size:.82rem;color:var(--gray);">Respuesta en menos de 2 horas</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);margin-bottom:2px;">cienciaeducativaia@gmail.com</div>
+              <div style="font-size:.82rem;color:var(--gray);">Correo empresarial</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div style="font-weight:600;color:var(--white);margin-bottom:2px;">México — Atención remota</div>
+              <div style="font-size:.82rem;color:var(--gray);">Servicio para toda Latinoamérica</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-social">
+          <a href="https://www.linkedin.com/in/juan-francisco-moreno-luna-93349537a" target="_blank" class="social-link" title="LinkedIn">in</a>
+          <a href="https://www.facebook.com/profile.php?id=61587301836056" target="_blank" class="social-link" title="Facebook">fb</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA BANNER ─────────────────────────────────────────────────── -->
+<section id="cta-banner">
+  <div class="cta-bg"></div>
+  <div class="cta-content fade-up">
+    <h2 class="cta-title">Tu negocio no necesita más esfuerzo.<br/><span>Necesita mejores sistemas.</span></h2>
+    <p class="cta-sub">Únete a los negocios que ya están creciendo con Algoritmia. La auditoría gratuita toma 30 minutos y puede cambiar el rumbo de tu empresa.</p>
+    <div class="cta-btns">
+      <a href="#contact" class="btn btn-primary">
+        Agenda tu Auditoría Gratis
+      </a>
+      <a href="https://wa.me/524792237945?text=Hola%20quisiera%20agendar%20una%20auditoria%20gratis" target="_blank" class="btn btn-wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.122 1.523 5.854L.057 23.428a.5.5 0 0 0 .614.615l5.637-1.474A11.934 11.934 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.937 9.937 0 0 1-5.12-1.407l-.366-.217-3.793.991.999-3.7-.24-.38A9.936 9.936 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Hablar por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────────────── -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="logo.png" alt="Algoritmia" />
+          <span class="footer-logo-text">Algoritmia</span>
+        </div>
+        <p class="footer-desc">Automatizamos negocios y multiplicamos resultados con inteligencia artificial y tecnología aplicada a tu operación.</p>
+        <div class="footer-soc">
+          <a href="https://www.linkedin.com/in/juan-francisco-moreno-luna-93349537a" target="_blank" class="social-link" title="LinkedIn">in</a>
+          <a href="https://www.facebook.com/profile.php?id=61587301836056" target="_blank" class="social-link" title="Facebook">fb</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Servicios</div>
+        <ul class="footer-links">
+          <li><a href="#services">Presencia Digital</a></li>
+          <li><a href="#services">Automatización Comercial</a></li>
+          <li><a href="#services">Sistema IA Premium</a></li>
+          <li><a href="#solution">CRM Inteligente</a></li>
+          <li><a href="#solution">Bots con IA</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Empresa</div>
+        <ul class="footer-links">
+          <li><a href="#about">Nosotros</a></li>
+          <li><a href="#process">Metodología</a></li>
+          <li><a href="#results">Resultados</a></li>
+          <li><a href="#contact">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Contacto</div>
+        <ul class="footer-links">
+          <li><a href="mailto:cienciaeducativaia@gmail.com">cienciaeducativaia@gmail.com</a></li>
+          <li><a href="https://wa.me/524792237945?text=Hola%20quisiera%20agendar%20una%20auditoria%20gratis" target="_blank">WhatsApp</a></li>
+          <li><a href="https://www.linkedin.com/in/juan-francisco-moreno-luna-93349537a" target="_blank">LinkedIn</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61587301836056" target="_blank">Facebook</a></li>
+        </ul>
+        <div style="margin-top:20px;">
+          <a href="#contact" class="btn btn-primary" style="padding:11px 20px;font-size:.82rem;">
+            Auditoría Gratis →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Algoritmia. Todos los derechos reservados.</span>
+      <div class="footer-legal">
+        <a href="#">Aviso de Privacidad</a>
+        <a href="#">Términos de Servicio</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── WHATSAPP FLOAT ─────────────────────────────────────────────── -->
+<a class="wa-float" href="https://wa.me/524792237945?text=Hola%20quisiera%20agendar%20una%20auditoria%20gratis" target="_blank" title="Hablar por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.122 1.523 5.854L.057 23.428a.5.5 0 0 0 .614.615l5.637-1.474A11.934 11.934 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.937 9.937 0 0 1-5.12-1.407l-.366-.217-3.793.991.999-3.7-.24-.38A9.936 9.936 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<!-- ─── SCRIPTS ─────────────────────────────────────────────────────── -->
+<script>
+  /* Navbar scroll */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  /* Scroll animations */
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 80}ms`;
+    observer.observe(el);
+  });
+
+  /* Mobile menu toggle */
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    const cta = document.querySelector('.nav-cta');
+    const isOpen = links.style.display === 'flex';
+    if (isOpen) {
+      links.style.display = '';
+      cta.style.display = '';
+    } else {
+      Object.assign(links.style, {
+        display: 'flex',
+        flexDirection: 'column',
+        position: 'absolute',
+        top: '74px', left: '0', right: '0',
+        background: 'rgba(8,12,16,.97)',
+        padding: '24px 28px',
+        gap: '20px',
+        borderBottom: '1px solid rgba(255,255,255,.08)',
+        backdropFilter: 'blur(16px)',
+      });
+      Object.assign(cta.style, {
+        display: 'flex',
+        position: 'absolute',
+        top: '200px', left: '28px',
+      });
+    }
+  }
+
+  /* Form submit */
+  document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    btn.textContent = '✓ Mensaje enviado. Te contactamos pronto.';
+    btn.style.background = 'var(--green)';
+    btn.disabled = true;
+  });
+</script>
+</body>
+</html>
